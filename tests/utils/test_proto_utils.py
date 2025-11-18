@@ -151,9 +151,9 @@ class TestProtoUtils:
         assert isinstance(proto_msg, a2a_pb2.Message)
 
         # Test file part handling
-        assert proto_msg.content[1].file.file_with_uri == 'file:///test.txt'
-        assert proto_msg.content[1].file.mime_type == 'text/plain'
-        assert proto_msg.content[1].file.name == 'test.txt'
+        assert proto_msg.parts[1].file.file_with_uri == 'file:///test.txt'
+        assert proto_msg.parts[1].file.mime_type == 'text/plain'
+        assert proto_msg.parts[1].file.name == 'test.txt'
 
         roundtrip_msg = proto_utils.FromProto.message(proto_msg)
         assert roundtrip_msg == sample_message

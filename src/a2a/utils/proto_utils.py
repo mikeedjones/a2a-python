@@ -135,7 +135,7 @@ class ToProto:
             return None
         return a2a_pb2.Message(
             message_id=message.message_id,
-            content=[cls.part(p) for p in message.parts],
+            parts=[cls.part(p) for p in message.parts],
             context_id=message.context_id or '',
             task_id=message.task_id or '',
             role=cls.role(message.role),
@@ -576,7 +576,7 @@ class FromProto:
     def message(cls, message: a2a_pb2.Message) -> types.Message:
         return types.Message(
             message_id=message.message_id,
-            parts=[cls.part(p) for p in message.content],
+            parts=[cls.part(p) for p in message.parts],
             context_id=message.context_id or None,
             task_id=message.task_id or None,
             role=cls.role(message.role),
